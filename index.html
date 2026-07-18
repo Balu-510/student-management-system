@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <span class="eyebrow">Registrar's Office</span>
+    <h1>Student Register</h1>
+    <p class="tagline">A running ledger of every student on record.</p>
+  </div>
+</header>
+
+<main>
+  <section class="panel entry-panel">
+    <div class="panel-head">
+      <h2 id="form-title">New Entry</h2>
+      <span class="panel-sub">Fields marked required must be filled</span>
+    </div>
+
+    <form id="student-form">
+      <input type="hidden" id="student-id">
+
+      <div class="field-row">
+        <label for="name">Name<span class="req">*</span></label>
+        <input type="text" id="name" placeholder="e.g. Ananya Rao" required>
+      </div>
+
+      <div class="field-row">
+        <label for="age">Age<span class="req">*</span></label>
+        <input type="number" id="age" min="1" placeholder="e.g. 22" required>
+      </div>
+
+      <div class="field-row">
+        <label for="branch">Branch<span class="req">*</span></label>
+        <input type="text" id="branch" placeholder="e.g. CSE" required>
+      </div>
+
+      <div class="field-row">
+        <label for="marks">Marks</label>
+        <input type="number" id="marks" step="0.01" placeholder="e.g. 88.5">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" id="submit-btn" class="btn-primary">Add to Register</button>
+        <button type="button" id="cancel-edit" class="btn-ghost hidden">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel list-panel">
+    <div class="panel-head">
+      <h2>All Students</h2>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search by name…">
+        <button id="search-btn" class="btn-ghost">Search</button>
+        <button id="clear-search-btn" class="btn-ghost hidden">Clear</button>
+      </div>
+    </div>
+
+    <div id="empty-state" class="empty-state hidden">
+      <p>The register is empty.</p>
+      <p class="empty-sub">Add your first student using the form above.</p>
+    </div>
+
+    <table id="student-table" class="ledger hidden">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Branch</th>
+          <th>Marks</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
