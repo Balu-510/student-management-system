@@ -1,0 +1,13 @@
+# Render Blueprint - deploys the whole app (Angular + Spring Boot) as ONE Docker web service.
+services:
+  - type: web
+    name: student-management-system
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: SEED_DEMO_DATA
+        value: "true"
+      # For a persistent database, add JDBC_DATABASE_URL, DB_USERNAME and DB_PASSWORD
+      # in the Render dashboard (see DEPLOY_GUIDE.md).

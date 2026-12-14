@@ -1,0 +1,15 @@
+# Build output
+**/target/
+**/dist/
+**/.angular/
+**/node_modules/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Built Angular files are generated into the Spring Boot static folder by the Docker build
+backend/src/main/resources/static/*
+!backend/src/main/resources/static/.gitkeep
